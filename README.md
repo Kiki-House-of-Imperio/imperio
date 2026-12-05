@@ -1,4 +1,4 @@
-# Kiki House of Império — site oficial
+# Kiki House of Império
 
 Site em **React + Vite**, com banco de dados, **login** e **painel** para cadastrar notícias, acervo e perfis de membros — sem mexer em código.
 
@@ -144,20 +144,3 @@ O link do portfólio de cada membro é `seu-site/membros/nome-do-membro`.
 - A chave `anon` é pública por natureza; a proteção está nas regras do banco.
 - O e-mail de login de cada membro fica na tabela `member_owners`, que só admins leem (não aparece no site nem na API pública).
 - O armazenamento de fotos só aceita JPG/PNG/WebP de até 5 MB.
-
-### Limites do plano gratuito
-Supabase: 500 MB de banco e 1 GB de fotos (o painel já reduz as fotos antes de enviar). Se o projeto ficar uns 7 dias sem uso, ele é pausado e basta reativar no painel.
-
-### E-mail por membro com o domínio da casa (ex.: nome@suacasa.com.br)
-
-Importante: **o login no painel não depende disso**. O membro pode entrar com qualquer e-mail (Gmail etc.); basta ser o mesmo cadastrado no campo “E-mail do membro”. E-mail com o domínio é um extra de identidade.
-
-| Opção | Custo | Como funciona | Limite |
-|---|---|---|---|
-| **Encaminhamento (Cloudflare Email Routing)** | grátis | `nome@dominio` chega no Gmail pessoal do membro | só recebe; para responder usa-se “Enviar como” do Gmail; o DNS do domínio precisa estar na Cloudflare |
-| **Caixa real grátis (Zoho Mail Free)** | grátis | cada pessoa tem caixa própria no domínio | até 5 usuários, 5 GB cada, só webmail/app (sem IMAP) |
-| **Caixa real paga (Google Workspace, Microsoft 365, Zoho pago)** | por usuário/mês | caixa completa para todos | custo cresce com o número de membros |
-
-Sugestão para uma house: **encaminhamento para todos os membros** + **caixa real só para a liderança** (até 5 no Zoho grátis).
-
-Passos do encaminhamento: compre o domínio → coloque o DNS na Cloudflare → *Email → Email Routing* → crie um endereço por membro apontando para o e-mail pessoal dele → (opcional) no Gmail, *Configurações → Contas → Enviar e-mail como*.
