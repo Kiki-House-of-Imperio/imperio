@@ -1,0 +1,330 @@
+{
+  "brand": {
+    "name": "Kiki House of Império",
+    "short": "IMPÉRIO",
+    "kikiHouse": "KIKI HOUSE",
+    "houseOf": "House of Império",
+    "logoAlt": "Logo Kiki House of Império",
+    "crestAlt": "Brasão da Kiki House of Império"
+  },
+
+  "common": {
+    "loading": "Carregando…",
+    "save": "Salvar",
+    "cancel": "Cancelar",
+    "close": "Fechar",
+    "closeX": "Fechar ✕",
+    "signOut": "Sair",
+    "callOnInstagram": "Chamar no Instagram"
+  },
+
+  "errors": {
+    "imageProcess": "Falha ao processar a imagem",
+    "imageInvalid": "Arquivo de imagem inválido"
+  },
+
+  "format": {
+    "date": "{{day}} de {{month}} de {{year}}",
+    "months": ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
+  },
+
+  "nav": {
+    "home": "Início",
+    "about": "A Casa",
+    "news": "Notícias",
+    "archive": "Acervo",
+    "members": "Membros",
+    "panel": "Painel",
+    "menu": "Menu"
+  },
+
+  "footer": {
+    "instagram": "Instagram",
+    "houseArea": "Área da casa",
+    "copyright": "© KIKI HOUSE OF IMPÉRIO · MASTER KIKI HOUSE · BALLROOM BRASIL"
+  },
+
+  "demoBanner": {
+    "text": "<b>Modo demonstração.</b> Conteúdo de exemplo: conecte o Supabase para cadastrar o conteúdo real (veja o README).",
+    "close": "Fechar aviso"
+  },
+
+  "ui": {
+    "readMore": "Ler mais",
+    "seePortfolio": "Ver portfólio →"
+  },
+
+  "lightbox": {
+    "prev": "Anterior",
+    "next": "Próxima"
+  },
+
+  "home": {
+    "hero": {
+      "kicker": "KIKI HOUSE OF",
+      "title": "IMPÉRIO",
+      "titleLabel": "Império",
+      "ctaHouse": "Conheça a casa",
+      "scroll": "ROLE"
+    },
+    "marquee": ["OLD WAY", "REALNESS", "LEGADO", "FACE", "RUNWAY", "VOGUE FEMME", "PERFORMANCE", "FAMÍLIA", "NEW WAY", "IMPÉRIO"],
+    "news": {
+      "eyebrow": "Notícias",
+      "title": "Últimas da Império",
+      "all": "Todas as notícias"
+    },
+    "members": {
+      "eyebrow": "A família",
+      "title": "Membros",
+      "lead": "Conheça os membros da House of Império.",
+      "all": "Ver todos"
+    },
+    "archive": {
+      "eyebrow": "Acervo",
+      "title": "Memórias da Master Kiki House",
+      "lead": "Fotos, troféus, e bastidores: a história da casa preservada.",
+      "explore": "Explorar o acervo"
+    },
+    "contact": {
+      "title": "Fale com a Império",
+      "lead": "Quer contratar uma apresentação, levar a Império ao seu evento ou propor uma parceria? Chame a gente no Instagram."
+    }
+  },
+
+  "about": {
+    "hero": {
+      "eyebrow": "A Casa",
+      "title": "Kiki House of Império",
+      "lead": "Uma família construída com talento e dedicação.",
+      "big": "IMPÉRIO"
+    },
+    "who": {
+      "eyebrow": "Quem somos",
+      "title": "Uma casa, uma família"
+    },
+    "pillars": [
+      { "n": "I", "title": "Família", "text": "Aqui ninguém caminha sozinho. A casa é abrigo, escola e palco." },
+      { "n": "II", "title": "Legado", "text": "Honramos quem abriu os caminhos e deixamos portas abertas para quem vem." },
+      { "n": "III", "title": "Excelência", "text": "Moda, performance e estética levados a sério e elevados." },
+      { "n": "IV", "title": "Transformação", "text": "Brilhar é um ato político. E o nosso brilho transforma o mundo." }
+    ],
+    "leadership": {
+      "eyebrow": "Hierarquia",
+      "title": "A liderança da casa"
+    }
+  },
+
+  "news": {
+    "hero": {
+      "eyebrow": "Notícias",
+      "title": "Diário da Império",
+      "lead": "Anúncios, bastidores e conquistas da casa.",
+      "big": "NEWS"
+    },
+    "filterAll": "Todas",
+    "empty": "Nenhuma notícia por aqui ainda.",
+    "back": "← Voltar",
+    "allNews": "Todas as notícias",
+    "next": "Próxima →"
+  },
+
+  "archive": {
+    "hero": {
+      "eyebrow": "Acervo",
+      "title": "Memórias da Master Kiki House",
+      "lead": "Fotos, troféus e bastidores da nossa história.",
+      "big": "ACERVO"
+    },
+    "filterAll": "Tudo",
+    "empty": "O acervo ainda está sendo montado."
+  },
+
+  "members": {
+    "hero": {
+      "eyebrow": "A Família",
+      "title": "Membros da Império",
+      "lead": "Conheça o portfólio dos nossos talentos.",
+      "big": "FAMÍLIA"
+    },
+    "empty": "Os perfis estão sendo montados.",
+    "filters": {
+      "search": "Buscar por nome",
+      "role": "Posição",
+      "allRoles": "Todas",
+      "category": "Categoria",
+      "allCategories": "Todas",
+      "sort": "Ordenar por",
+      "sorts": {
+        "hierarchy": "Hierarquia da casa",
+        "nameAsc": "Nome (A–Z)",
+        "nameDesc": "Nome (Z–A)",
+        "newest": "Mais recentes"
+      },
+      "noResults": "Nenhum membro encontrado com esses filtros."
+    },
+    "detail": {
+      "eyebrow": "{{role}} · House of Império",
+      "trajectory": "Trajetória",
+      "achievements": "Conquistas",
+      "soon": "Em breve.",
+      "sheet": "Ficha",
+      "position": "Posição",
+      "house": "Casa",
+      "categories": "Categorias",
+      "instagram": "Instagram",
+      "houseProfile": "Perfil da casa",
+      "galleryEyebrow": "Portfólio",
+      "galleryTitle": "Galeria",
+      "galleryLead": "Toque para ampliar.",
+      "prev": "← Anterior",
+      "next": "Próximo →"
+    }
+  },
+
+  "login": {
+    "hero": {
+      "eyebrow": "Área da casa",
+      "title": "Entrar",
+      "titleRecovery": "Nova senha",
+      "lead": "Acesso para a liderança e os membros da Império.",
+      "big": "ACESSO"
+    },
+    "notConfigured": "O painel ainda não está conectado a um banco de dados. Siga o passo a passo do <b>README</b> para configurar o Supabase.",
+    "email": "E-mail",
+    "password": "Senha",
+    "newPassword": "Nova senha",
+    "wait": "Aguarde…",
+    "savePassword": "Salvar senha",
+    "submit": "Entrar",
+    "forgot": "Esqueci minha senha",
+    "passwordUpdated": "Senha atualizada! Você já pode entrar no painel.",
+    "invalidCredentials": "E-mail ou senha incorretos.",
+    "emailFirst": "Digite seu e-mail primeiro.",
+    "resetSent": "Enviamos um link para redefinir a senha. Confira seu e-mail."
+  },
+
+  "notFound": {
+    "eyebrow": "404",
+    "title": "Página não encontrada",
+    "lead": "Esse trono está vazio.",
+    "big": "404",
+    "back": "Voltar ao início"
+  },
+
+  "admin": {
+    "notConfigured": "Conecte o Supabase para usar o painel (veja o README).",
+    "create": {
+      "title": "Crie seu perfil",
+      "text": "Você entrou como {{email}}. Escolha seu nome artístico para começar; depois você completa foto, bio, conquistas e galeria em “Meu perfil”. O perfil começa como rascunho: marque “Publicado” quando quiser que ele apareça no site.",
+      "submit": "Criar meu perfil"
+    },
+    "eyebrowAdmin": "Painel da casa",
+    "eyebrowMember": "Meu portfólio",
+    "tabs": {
+      "news": "Notícias",
+      "archive": "Acervo",
+      "members": "Membros",
+      "texts": "Textos",
+      "profile": "Meu perfil",
+      "gallery": "Minha galeria"
+    },
+    "fields": {
+      "published": "Publicado (visível no site)",
+      "title": "Título",
+      "photo": "Foto",
+      "year": "Ano",
+      "caption": "Legenda / créditos",
+      "category": "Categoria"
+    },
+    "help": {
+      "paragraphs": "Separe os parágrafos com uma linha em branco."
+    },
+    "news": {
+      "title": "Notícias",
+      "new": "Nova notícia",
+      "tag": "Tag (Ball, Bastidores, Comunidade…)",
+      "excerpt": "Resumo (aparece no cartão)",
+      "body": "Texto completo",
+      "cover": "Foto de capa",
+      "coverCropShort": "paisagem (16:9)",
+      "coverCropLabel": "Capa da notícia (16:9)",
+      "publishedAt": "Data de publicação"
+    },
+    "media": {
+      "title": "Acervo e galerias",
+      "new": "Nova foto",
+      "portfolioOf": "Portfólio de {{name}}",
+      "memberFallback": "membro",
+      "owner": "Pertence a",
+      "houseArchive": "Acervo da casa"
+    },
+    "members": {
+      "title": "Membros",
+      "titleOwn": "Meu perfil",
+      "new": "Novo membro",
+      "name": "Nome artístico",
+      "photo": "Foto principal",
+      "photoCropShort": "retrato (3:4)",
+      "photoCropLabel": "Foto do membro (3:4) — usada no cartão e na página do portfólio",
+      "tagline": "Frase de apresentação",
+      "bio": "Biografia",
+      "categories": "Categorias em que compete",
+      "categoriesHelp": "Separe por vírgula: Face, Runway",
+      "instagram": "Instagram (sem @)",
+      "achievements": "Conquistas",
+      "achievementsHelp": "Uma por linha, assim: 2026 | Troféu de Runway",
+      "slug": "Endereço (slug) — gerado do nome se vazio",
+      "role": "Posição",
+      "ownerEmail": "E-mail do membro (libera o login dele)",
+      "ownerEmailHelp": "Preenchido sozinho quando o membro cria o próprio perfil. O membro entra com este e-mail e edita só o próprio perfil."
+    },
+    "gallery": {
+      "title": "Minha galeria",
+      "new": "Nova foto"
+    },
+    "settings": {
+      "title": "Textos da casa",
+      "instagram": "Instagram da casa (sem @)",
+      "tagline": "Frase da página inicial (2 linhas)",
+      "manifesto": "Manifesto (texto grande)",
+      "about": "Sobre a casa (página A Casa)",
+      "saved": "Salvo! Já está no site."
+    }
+  },
+
+  "crud": {
+    "new": "Novo",
+    "edit": "Editar",
+    "delete": "Excluir",
+    "confirmDelete": "Confirmar exclusão",
+    "loadError": "Erro ao carregar: {{message}}",
+    "empty": "Nada cadastrado ainda.",
+    "draft": " · RASCUNHO",
+    "saving": "Salvando…",
+    "duplicateSlug": "Já existe um item com esse endereço (slug). Mude o nome ou o slug.",
+    "image": {
+      "uploading": "Enviando…",
+      "replace": "Trocar foto",
+      "upload": "Enviar foto",
+      "adjust": "Ajustar enquadramento",
+      "remove": "Remover",
+      "helpMulti": "Depois de escolher a foto, você define {{n}} enquadramentos: {{list}}. A foto é salva uma vez só.",
+      "helpSingle": "Formato {{format}}. Depois de escolher a foto, você define qual parte dela aparece.",
+      "listJoin": " e ",
+      "stepOf": "{{current}} de {{total}}",
+      "nextCrop": "Próximo enquadramento →"
+    }
+  },
+
+  "cropper": {
+    "title": "Enquadrar foto",
+    "help": "Arraste a foto para escolher a parte que aparece no site. Use o zoom para aproximar ou afastar.",
+    "zoom": "Zoom",
+    "zoomIn": "Aproximar",
+    "zoomOut": "Afastar",
+    "use": "Usar esta parte",
+    "center": "Centralizar",
+    "fit": "Foto inteira",
+    "loadError": "Não foi possível abrir a imagem"
+  }
+}

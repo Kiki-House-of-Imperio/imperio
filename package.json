@@ -1,0 +1,28 @@
+{
+  "name": "house-of-imperio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "local:up": "npx --yes supabase@3 start",
+    "local:setup": "node scripts/local-setup.mjs",
+    "local:migrate": "npx --yes supabase@3 migration up",
+    "local:reset": "npx --yes supabase@3 db reset",
+    "local:down": "npx --yes supabase@3 stop"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0",
+    "i18next": "^23.16.8",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-i18next": "^15.1.4",
+    "react-router-dom": "^6.26.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite": "^5.4.0"
+  }
+}
