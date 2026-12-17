@@ -20,7 +20,7 @@ export default function About() {
             <h2 className="rv">{t('about.who.title')}</h2>
             {paragraphs(s.about).map((p, i) => <p className="rv" key={i}>{p}</p>)}
           </div>
-          <div className="rv zoom center"><img className="logo-big" src="/logo.webp" alt={t('brand.logoAlt')} /></div>
+          <div className="rv zoom center"><img className="logo-big" src="/logo.webp" alt={t('brand.logoAlt')} draggable={false} /></div>
         </div>
         <div className="pillars">
           {pillars.map((p, i) => <div className="pil frame rv" style={{ '--d': `${i * 0.1}s` }} key={p.n}><div className="n">{p.n}</div><h3>{p.title}</h3><p>{p.text}</p></div>)}
