@@ -1,12 +1,17 @@
 // Conteúdo de exemplo — aparece enquanto o Supabase não estiver configurado.
 // Os textos cadastráveis no painel usam lorem ipsum; cargos e categorias seguem os valores reais das listas.
-const p1 = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.'
-const p2 = 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.'
-const p3 = 'Curabitur pretium tincidunt lacus. Nulla gravida orci a odio. Nullam varius, turpis et commodo pharetra, est eros bibendum elit, nec luctus magna felis sollicitudin mauris.'
+const p1 = ' A Kiki House of Império é um corpo coletivo que pulsa, performa e transforma. Fundada no Rio de Janeiro, em abril de 2019, por Legendary Father Luky Império e Legendary Mother Makayla Império, nasce como um gesto político e poético: a afirmação radical das potências LGBTQIAPN+ e periféricas, que ressignificam a arte como espaço de pertencimento, cura e resistência.\nA Império é mais que uma house — é um território simbólico, onde dança, performance e afeto se entrelaçam, constituindo uma linguagem própria, vibrante e insurgente. Através do voguing e das múltiplas expressões da cultura ballroom e demais expressões, o coletivo reescreve narrativas, desestabiliza padrões e celebra existências que historicamente foram silenciadas.'
+const p2 = `De sua raiz no Rio, a Império floresceu, abrindo capítulos que reverberam sua estética e filosofia em diversos pontos do Brasil:
+	•	Campinas (SP) — desde 24 de agosto de 2019
+	•	Juiz de Fora (MG) — desde 20 de julho de 2020
+	•	João Pessoa (PB) — desde 24 de abril de 2022
+	•	Belo Horizonte (MG) — desde 13 de novembro de 2022
+	•	Fortaleza (CE) — desde 11 de novembro de 2023`
+const p3 = 'Em cada cidade, a Império é corpo e verbo: promove oficinas, workshops e vivências que disseminam a cultura ballroom como um campo de criação artística e emancipação subjetiva. Seus integrantes são performers, educadores, curadores e líderes natos, que entrelaçam técnica, estética e política em ações que ultrapassam o espaço físico da pista.\nOrganizando balls, encontros e formações, a Kiki House of Império transforma a cena em presença e presença em legado. A House fomenta não apenas a dança, mas o gesto ancestral de criar mundos onde corpos dissidentes possam experimentar potência, beleza e liberdade.\nA Kiki House of Império é, assim, um monumento em movimento: arte viva, resistência encarnada, performance que atravessa e expande os limites do corpo e da cidade.\nImpério: onde a arte é ato, e o ato, sempre, é político.'
 export const DEMO_SETTINGS = {
   instagram: 'thehouseofimperio',
-  tagline: 'Lorem ipsum dolor sit amet\nConsectetur adipiscing elit.',
-  manifesto: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua — ut enim ad minim veniam.',
+  tagline: 'This is Imperio B*tch\nThe Master Kiki House',
+  manifesto: 'Império: onde a arte é ato, e o ato, sempre, é político.',
   about: `${p1}\n\n${p2}\n\n${p3}`,
 }
 const d = (n) => new Date(Date.now() + n * 864e5).toISOString()
