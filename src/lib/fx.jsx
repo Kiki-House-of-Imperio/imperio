@@ -80,26 +80,19 @@ export function Dust() {
   return <canvas id="dust" ref={ref} />
 }
 
-/* Cursor dourado (só desktop) + inclinação 3D dos cartões */
-export function Cursor() {
-  const ref = useRef()
+/* Inclinação 3D dos cartões (só desktop) */
+export function Tilt() {
   useEffect(() => {
     if (!fine) return
-    const el = ref.current
-    let cx = 0, cy = 0, px = 0, py = 0, raf
     const mv = (e) => {
-      cx = e.clientX; cy = e.clientY; el.classList.add('on')
-      el.classList.toggle('big', Boolean(e.target.closest?.('a,button,.mi,.mem')))
       const t = e.target.closest?.('.tilt')
       document.querySelectorAll('.tilt').forEach((n) => { if (n !== t) { n.style.setProperty('--rx', '0deg'); n.style.setProperty('--ry', '0deg') } })
       if (t) { const r = t.getBoundingClientRect(); t.style.setProperty('--ry', ((e.clientX - r.left) / r.width - 0.5) * 10 + 'deg'); t.style.setProperty('--rx', -((e.clientY - r.top) / r.height - 0.5) * 10 + 'deg') }
     }
     addEventListener('pointermove', mv)
-    const loop = () => { px += (cx - px) * 0.18; py += (cy - py) * 0.18; el.style.transform = `translate(${px}px,${py}px)`; raf = requestAnimationFrame(loop) }
-    loop()
-    return () => { removeEventListener('pointermove', mv); cancelAnimationFrame(raf) }
+    return () => removeEventListener('pointermove', mv)
   }, [])
-  return <div className="cursor" ref={ref} />
+  return null
 }
 
 export function Count({ n }) {

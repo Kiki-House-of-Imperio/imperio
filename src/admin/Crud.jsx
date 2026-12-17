@@ -60,7 +60,7 @@ function Field({ f, value, onChange, folder, ui, setField }) {
               <div className="imgf-frame" style={{ aspectRatio: String(c.aspect) }}><Cover src={value} crop={saved[c.key]} style={{ position: 'absolute', inset: 0 }} /></div>
               {crops.length > 1 && <figcaption>{c.short || c.label}</figcaption>}
             </figure>))}</div>
-          : <img src={value} alt="" />)}
+          : <img src={value} alt="" draggable={false} />)}
         <div className="row">
           <label className="btn sm">{up ? t('crud.image.uploading') : value ? t('crud.image.replace') : t('crud.image.upload')}
             <input type="file" accept="image/*" hidden disabled={up} onChange={async (e) => {

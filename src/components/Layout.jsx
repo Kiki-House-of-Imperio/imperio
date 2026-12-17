@@ -4,7 +4,7 @@ import { Trans, useTranslation } from 'react-i18next'
 import { useAuth } from '../lib/auth'
 import { useSettings } from '../lib/data'
 import { igUrl } from '../lib/format'
-import { Cursor, Dust, GlobalFx, ScrollTop } from '../lib/fx'
+import { Dust, GlobalFx, ScrollTop, Tilt } from '../lib/fx'
 import { configured } from '../lib/supabase'
 
 const LINKS = [['/', 'nav.home'], ['/a-casa', 'nav.about'], ['/noticias', 'nav.news'], ['/acervo', 'nav.archive'], ['/membros', 'nav.members']]
@@ -17,9 +17,9 @@ export default function Layout() {
   const { pathname } = useLocation()
   return (
     <>
-      <Dust /><div id="prog"></div><Cursor /><GlobalFx /><ScrollTop />
+      <Dust /><div id="prog"></div><Tilt /><GlobalFx /><ScrollTop />
       <header className="nav" id="nav">
-        <Link className="brand" to="/" aria-label={t('nav.home')}><img src="/crest.webp" alt="" /><div>{t('brand.short')}<small>{t('brand.kikiHouse')}</small></div></Link>
+        <Link className="brand" to="/" aria-label={t('nav.home')}><img src="/crest.webp" alt="" draggable={false} /><div>{t('brand.short')}<small>{t('brand.kikiHouse')}</small></div></Link>
         <button className="burger" aria-label={t('nav.menu')} onClick={() => document.body.classList.toggle('menu-open')}><i></i><i></i><i></i></button>
         <nav className="links">
           {LINKS.map(([to, k]) => <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => (isActive ? 'act' : '')}>{t(k)}</NavLink>)}
@@ -28,7 +28,7 @@ export default function Layout() {
       </header>
       <main id="app" key={pathname.split('/')[1]} className="page"><Outlet /></main>
       <footer className="foot">
-        <img src="/logo.webp" alt={t('brand.name')} />
+        <img src="/logo.webp" alt={t('brand.name')} draggable={false} />
         <div className="orn"><b></b></div>
         <nav>
           {LINKS.map(([to, k]) => <Link key={to} to={to}>{t(k)}</Link>)}

@@ -21,7 +21,7 @@ export default function Home() {
       <section className="hero">
         <div className="layer glow" data-speed=".12"></div>
         <div className="rings" data-speed=".2"><svg viewBox="0 0 400 400" fill="none" stroke="#d4af37" strokeWidth=".4"><circle cx="200" cy="200" r="198" strokeOpacity=".5" /><circle cx="200" cy="200" r="170" strokeOpacity=".3" strokeDasharray="2 6" /><circle cx="200" cy="200" r="140" strokeOpacity=".4" /><rect x="62" y="62" width="276" height="276" strokeOpacity=".25" transform="rotate(45 200 200)" /><rect x="62" y="62" width="276" height="276" strokeOpacity=".25" /><circle cx="200" cy="200" r="100" strokeOpacity=".25" strokeDasharray="1 4" /></svg></div>
-        <img className="hero-crest" src="/crest.webp" data-speed="-.1" data-mouse="14" alt={t('brand.crestAlt')} />
+        <img className="hero-crest" src="/crest.webp" data-speed="-.1" data-mouse="14" alt={t('brand.crestAlt')} draggable={false} />
         <small>{t('home.hero.kicker')}</small>
         <h1 aria-label={t('home.hero.titleLabel')}>{[...t('home.hero.title')].map((c, i) => <span className="gold" style={{ '--i': i }} key={i}>{c}</span>)}</h1>
         <p className="sub">{tag.map((l, i) => <span key={i}>{l}{i < tag.length - 1 && <br />}</span>)}</p>

@@ -91,7 +91,7 @@ export function MediaItem({ a, i, onOpen }) {
   return (
     <button className="mi rv" style={{ '--d': `${(i % 6) * 0.05}s` }} onClick={() => onOpen(i)} aria-label={a.title}>
       {a.url
-        ? <img src={a.url} alt={a.title} loading="lazy" style={{ width: '100%', display: 'block' }} />
+        ? <img src={a.url} alt={a.title} loading="lazy" draggable={false} style={{ width: '100%', display: 'block' }} />
         : <Cover seed={seedFrom(a.id)} w={w} h={h} fig={seedFrom(a.id) % 3 === 0} style={{ width: '100%', aspectRatio: `${w}/${h}` }} />}
       <div className="cap"><span>{a.category} {a.year ? `· ${a.year}` : ''}</span><b>{a.title}</b></div>
     </button>
