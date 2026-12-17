@@ -1,26 +1,26 @@
-## 🐛 Qual era o bug
+## Qual era o bug
 
 <!-- O que acontecia de errado e como reproduzir. -->
 
-## 🔍 Causa
+## Causa
 
 <!-- Por que acontecia. -->
 
-## 🛠️ Correção
+## Correção
 
 <!-- O que foi alterado para resolver. -->
 
-## 🔗 Issue relacionada
+## Issue relacionada
 
 <!-- Ex.: Fixes #123 -->
 
-## 🧪 Como testar
+## Como testar
 
 1.
 2.
 3.
 
-## ✅ Checklist
+## Checklist
 
 - [ ] Reproduzi o bug antes da correção
 - [ ] Confirmei que o bug não acontece mais

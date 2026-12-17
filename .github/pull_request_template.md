@@ -4,25 +4,25 @@ Para outro tipo, adicione à URL do PR:
   ?template=bugfix.md  ou  ?template=chore.md
 -->
 
-## ✨ O que foi feito
+## O que foi feito
 
 <!-- Descreva a funcionalidade nova e o motivo dela. -->
 
-## 🔗 Issue / tarefa relacionada
+## Issue / tarefa relacionada
 
 <!-- Ex.: Closes #123 -->
 
-## 🖼️ Screenshots / vídeo
+## Screenshots / vídeo
 
 <!-- Se mudou algo visual, mostre o antes e o depois. Apague se não se aplica. -->
 
-## 🧪 Como testar
+## Como testar
 
 1.
 2.
 3.
 
-## ✅ Checklist
+## Checklist
 
 - [ ] O build roda sem erros (`npm run build`)
 - [ ] Testei localmente (`npm run dev`)

@@ -1,12 +1,12 @@
-## 🧹 O que foi feito
+## O que foi feito
 
 <!-- Manutenção, configuração, dependências, refatoração, CI, docs... -->
 
-## 💡 Motivo
+## Motivo
 
 <!-- Por que essa mudança é necessária. -->
 
-## ⚠️ Impacto
+## Impacto
 
 - [ ] Nenhuma mudança de comportamento para o usuário
 - [ ] Altera dependências (`package.json` / `package-lock.json`)
@@ -15,7 +15,7 @@
 
 <!-- Se marcou a última, explique o que precisa ser feito: -->
 
-## ✅ Checklist
+## Checklist
 
 - [ ] O build roda sem erros (`npm run build`)
 - [ ] Testei localmente (`npm run dev`)
