@@ -32,7 +32,7 @@ export function AuthProvider({ children }) {
     ...state,
     signIn: (email, password) => supabase.auth.signInWithPassword({ email, password }),
     signOut: () => supabase.auth.signOut(),
-    // relê admin/perfil (ex.: logo depois de o membro criar o próprio perfil)
+    // relê admin/perfil (ex.: depois que um admin liga o e-mail a um perfil)
     refresh: async () => { const { data } = await supabase.auth.getSession(); await loadRef.current?.(data.session) },
     resetPassword: (email) => supabase.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + '/entrar' }),
     setPassword: (password) => supabase.auth.updateUser({ password }),

@@ -68,12 +68,6 @@ export async function setMemberOwner(memberId, email) {
     : await supabase.from('member_owners').delete().eq('member_id', memberId)
   if (error) throw error
 }
-// Membro logado sem perfil cria o seu (o banco liga o perfil ao e-mail do login).
-export async function createMyProfile(name, slug) {
-  const { data, error } = await supabase.rpc('create_my_profile', { p_name: name, p_slug: slug })
-  if (error) throw error
-  return data
-}
 export async function deleteRow(table, id) {
   const { error } = await supabase.from(table).delete().eq('id', id)
   if (error) throw error
