@@ -18,7 +18,8 @@ export function NewsList() {
       <section className="sec" style={{ paddingTop: 20 }}>
         <div className="chips">{tags.map((x) => <button key={x ?? ''} className={`chip ${x === tag ? 'on' : ''}`} onClick={() => setTag(x)}>{x ?? t('news.filterAll')}</button>)}</div>
         {rows && !list.length && <div className="empty">{t('news.empty')}</div>}
-        <div className="grid3">{list.map((n, i) => <NewsCard key={n.id} n={n} big={i === 0 && tag === null} />)}</div>
+        {/* key inclui o destaque: trocar `big` reescreve o className e apagaria a classe `in` do reveal (GlobalFx), deixando o card invisível */}
+        <div className="grid3">{list.map((n, i) => { const big = i === 0 && tag === null; return <NewsCard key={`${n.id}${big ? ':big' : ''}`} n={n} big={big} /> })}</div>
       </section>
     </>
   )
