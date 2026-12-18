@@ -30,7 +30,7 @@ function Field({ f, value, onChange, folder, ui, setField }) {
   const [up, setUp] = useState(false)
   const [err, setErr] = useState('')
   const [cropping, setCropping] = useState(null) // { src, file?, i, rects }
-  const common = { id: 'f-' + f.name, value: value ?? '', onChange: (e) => onChange(e.target.value), required: f.required, placeholder: f.placeholder || ' ' }
+  const common = { id: 'f-' + f.name, value: value ?? '', onChange: (e) => onChange(e.target.value), required: f.required, disabled: f.disabled, placeholder: f.placeholder || ' ' }
   if (f.type === 'bool') return (
     <label className="chk"><input type="checkbox" checked={!!value} onChange={(e) => onChange(e.target.checked)} /> <span>{f.label}</span></label>
   )
@@ -110,7 +110,9 @@ export default function Crud({ table, title, fields, listTitle, listSub, thumb, 
   const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState('')
   const [confirm, setConfirm] = useState(null)
+  // adminOnly: campo some para quem não é admin. adminEdit: aparece, mas só leitura (e não é enviado).
   const visible = fields.filter((f) => isAdmin || !f.adminOnly)
+  const locked = (f) => !isAdmin && f.adminEdit
   const hasCrops = visible.some((f) => f.crops)
 
   const open = (row) => {
@@ -124,7 +126,7 @@ export default function Crud({ table, title, fields, listTitle, listSub, thumb, 
     e.preventDefault(); setBusy(true); setMsg('')
     try {
       let out = { ...draft.extra }
-      visible.forEach((f) => { out[f.name] = fromUi(f, draft.ui[f.name]) })
+      visible.forEach((f) => { if (!locked(f)) out[f.name] = fromUi(f, draft.ui[f.name]) })
       if (hasCrops) out.crops = draft.ui.crops || {}
       if (beforeSave) out = beforeSave(out, draft)
       if (draft.id) out.id = draft.id
@@ -165,7 +167,7 @@ export default function Crud({ table, title, fields, listTitle, listSub, thumb, 
         <div className="adm-modal" onMouseDown={(e) => e.target === e.currentTarget && setDraft(null)}>
           <form className="adm-sheet adm-form" onSubmit={save}>
             <div className="adm-head"><h2>{draft.id ? t('crud.edit') : newLabel}</h2><button type="button" className="linkbtn" onClick={() => setDraft(null)}>{t('common.closeX')}</button></div>
-            {visible.map((f) => <Field key={f.name} f={f} folder={folder} value={draft.ui[f.name]} ui={draft.ui} setField={setField} onChange={(v) => setField(f.name, v)} />)}
+            {visible.map((f) => <Field key={f.name} f={locked(f) ? { ...f, disabled: true, required: false, help: f.lockedHelp || f.help } : f} folder={folder} value={draft.ui[f.name]} ui={draft.ui} setField={setField} onChange={(v) => setField(f.name, v)} />)}
             {msg && <p className="err">{msg}</p>}
             <div className="row"><button className="btn fill" type="submit" disabled={busy}>{busy ? t('crud.saving') : t('common.save')}</button><button type="button" className="btn" onClick={() => setDraft(null)}>{t('common.cancel')}</button></div>
           </form>

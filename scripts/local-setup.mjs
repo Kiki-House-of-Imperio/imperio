@@ -5,7 +5,7 @@ import { existsSync, writeFileSync } from 'node:fs'
 
 const ADMIN = { email: 'admin@imperio.local', password: 'imperio123' }
 const MEMBRO = { email: 'membro@imperio.local', password: 'imperio123' }
-const NOVO = { email: 'novo@imperio.local', password: 'imperio123' } // login sem perfil: testa "Crie seu perfil"
+const NOVO = { email: 'novo@imperio.local', password: 'imperio123' } // login sem perfil: testa o aviso "Perfil ainda não liberado"
 
 function status() {
   let out
@@ -85,6 +85,6 @@ console.log(`
   Login:    http://localhost:5173/entrar
   Admin:    ${ADMIN.email} / ${ADMIN.password}
   Membro:   ${MEMBRO.email} / ${MEMBRO.password}
-  Novo:     ${NOVO.email} / ${NOVO.password}  (sem perfil: cria o próprio ao entrar)
+  Novo:     ${NOVO.email} / ${NOVO.password}  (sem perfil: vê o aviso de perfil não liberado)
   Studio:   http://127.0.0.1:54323  (ver/editar o banco)
   E-mails:  http://127.0.0.1:54324  (caixa de teste: "esqueci a senha" chega aqui)`)
