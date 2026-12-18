@@ -2,7 +2,7 @@
 // ROLES está na ordem da hierarquia: é a ordem das listas de membros no site e no painel.
 // Todos os cargos de LEADERSHIP aparecem em "A liderança da casa"; MEMBER é o cargo padrão.
 export const MEMBER = 'Membro'
-export const ROLES = ['Overall Mother', 'Overall Father', 'Mother', 'Father', 'Overseer', 'Godmother', 'Princess', 'Prince', MEMBER]
+export const ROLES = ['Overall Mother', 'Overall Father', 'Mother', 'Father', 'Overseer', 'Godmother', 'Godfather', 'Princess', 'Prince', MEMBER]
 export const LEADERSHIP = ROLES.filter((r) => r !== MEMBER)
 export const isLeader = (role) => LEADERSHIP.includes(role)
 

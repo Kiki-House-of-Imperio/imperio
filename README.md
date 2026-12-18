@@ -123,7 +123,7 @@ docker compose --env-file .env.local --profile prod up --build     # http://loca
 ### Painel
 Entre em **seu-site/entrar** (ou “Área da casa” no rodapé).
 - **Notícias, Acervo**: criar, editar, excluir, enviar fotos e deixar como rascunho (desmarque “Publicado”).
-- **Membros**: crie o perfil de cada um e defina **nome artístico** e **cargo** (o membro completa o resto do perfil). A lista do site segue a hierarquia — Overall Mother, Overall Father, Mother, Father, Overseer, Godmother, Princess, Prince, Membro — e, no mesmo cargo, ordem alfabética.
+- **Membros**: crie o perfil de cada um e defina **nome artístico** e **cargo** (o membro completa o resto do perfil). A lista do site segue a hierarquia — Overall Mother, Overall Father, Mother, Father, Overseer, Godmother, Godfather, Princess, Prince, Membro — e, no mesmo cargo, ordem alfabética.
 - **Textos**: Instagram, frase da página inicial, manifesto e o texto de “A Casa”.
 
 ### Dar acesso a um membro
