@@ -4,7 +4,7 @@ Site em **React + Vite**, com banco de dados, **login** e **painel** para cadast
 
 - Visitantes: site público (início, A Casa, notícias, acervo, membros e portfólios).
 - Liderança (admin): painel em `/admin` para tudo.
-- Membros: cada um entra em `/entrar` e edita **só o próprio perfil e galeria**.
+- Membros: cada um entra em `/entrar` e edita **só o próprio perfil e galeria** (o perfil é criado pela liderança; nome e cargo só a liderança altera).
 - Tudo grátis para começar: Supabase (banco + login + fotos) e Vercel (hospedagem).
 
 Sem configurar nada, o site abre em **modo demonstração** com conteúdo de exemplo.
@@ -70,7 +70,7 @@ Com o ambiente local no ar (`npm run local:setup` já executado):
 - Site: **http://localhost:5173** · Login: **/entrar**
 - Admin: `admin@imperio.local` / `imperio123`
 - Membro de teste: `membro@imperio.local` / `imperio123` (só edita o próprio perfil)
-- Login sem perfil: `novo@imperio.local` / `imperio123` (ao entrar, cria o próprio perfil)
+- Login sem perfil: `novo@imperio.local` / `imperio123` (ao entrar, vê o aviso de que o perfil ainda não foi liberado)
 - Studio (ver/editar o banco): **http://127.0.0.1:54323**
 - Caixa de e-mails de teste (o “esqueci a senha” chega aqui): **http://127.0.0.1:54324**
 
@@ -98,7 +98,7 @@ docker compose --env-file .env.local --profile prod up --build     # http://loca
    insert into public.admins (user_id)
    select id from auth.users where email = 'SEU-EMAIL@exemplo.com';
    ```
-3. **Obrigatório:** em **Authentication → Sign In / Providers**, **desative “Allow new users to sign up”**. Assim só entra quem você cadastrar — importante porque quem tem login pode criar e publicar o próprio perfil.
+3. **Obrigatório:** em **Authentication → Sign In / Providers**, **desative “Allow new users to sign up”**. Assim só entra quem você cadastrar — importante porque quem tem login pode editar e publicar o perfil ligado ao seu e-mail.
 
 ### 3) Pegar as chaves
 **Project Settings → API**: copie a **Project URL** e a chave **anon / public**.
@@ -123,13 +123,13 @@ docker compose --env-file .env.local --profile prod up --build     # http://loca
 ### Painel
 Entre em **seu-site/entrar** (ou “Área da casa” no rodapé).
 - **Notícias, Acervo**: criar, editar, excluir, enviar fotos e deixar como rascunho (desmarque “Publicado”).
-- **Membros**: defina o **cargo** de cada um (os próprios membros criam e preenchem o perfil). A lista do site segue a hierarquia — Overall Mother, Overall Father, Mother, Father, Overseer, Godmother, Princess, Prince, Membro — e, no mesmo cargo, ordem alfabética.
+- **Membros**: crie o perfil de cada um e defina **nome artístico** e **cargo** (o membro completa o resto do perfil). A lista do site segue a hierarquia — Overall Mother, Overall Father, Mother, Father, Overseer, Godmother, Princess, Prince, Membro — e, no mesmo cargo, ordem alfabética.
 - **Textos**: Instagram, frase da página inicial, manifesto e o texto de “A Casa”.
 
 ### Dar acesso a um membro
 1. No Supabase, **Authentication → Users → Invite user** (ou Add user, com **Auto Confirm User**) com o e-mail do membro.
-2. O membro entra em `/entrar`, escolhe o nome artístico e o perfil é criado como **rascunho**, com cargo “Membro”. Depois ele completa **Meu perfil** e **Minha galeria** e marca “Publicado” quando quiser aparecer no site.
-3. Você ajusta o cargo no painel, em **Membros**. O membro não consegue alterar cargo nem endereço (slug), nem mexer em perfis alheios — isso é garantido pelo banco, não só pela tela.
+2. No painel, em **Membros → Novo membro**, crie o perfil com o nome artístico e o cargo, e preencha **E-mail do membro** com o mesmo e-mail do login. Só administradores criam perfis.
+3. O membro entra em `/entrar` e completa **Meu perfil** e **Minha galeria**. Ele não consegue alterar nome artístico, cargo nem endereço (slug), nem criar perfis ou mexer em perfis alheios — isso é garantido pelo banco, não só pela tela. Login sem perfil ligado vê só um aviso para procurar a administração.
 
 O link do portfólio de cada membro é `seu-site/membros/nome-do-membro`.
 

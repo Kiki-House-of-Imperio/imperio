@@ -74,3 +74,4 @@
 
 /* filtros da página de membros */
 .mfilters{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0 0 34px}
+.fld :disabled{opacity:.55;cursor:not-allowed}

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Navigate, NavLink, Route, Routes } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '../lib/auth'
-import { createMyProfile, saveRow, saveSettings, setMemberOwner, useRows, useSettings } from '../lib/data'
+import { saveRow, saveSettings, setMemberOwner, useRows, useSettings } from '../lib/data'
 import { configured } from '../lib/supabase'
 import { fmt, slugify } from '../lib/format'
 import { byRole, MEMBER, ROLES } from '../lib/roles'
@@ -53,7 +53,7 @@ function MediaAdmin() {
 }
 
 const memberFields = (t) => [
-  { name: 'name', label: t('admin.members.name'), type: 'text', required: true },
+  { name: 'name', label: t('admin.members.name'), type: 'text', required: true, adminEdit: true, lockedHelp: t('admin.members.lockedHelp') },
   { name: 'photo_url', label: t('admin.members.photo'), type: 'image', crops: [
     { key: 'card', aspect: 3 / 4, short: t('admin.members.photoCropShort'), label: t('admin.members.photoCropLabel') },
   ] },
@@ -63,7 +63,7 @@ const memberFields = (t) => [
   { name: 'instagram', label: t('admin.members.instagram'), type: 'text' },
   { name: 'achievements', label: t('admin.members.achievements'), type: 'lines', help: t('admin.members.achievementsHelp') },
   { name: 'slug', label: t('admin.members.slug'), type: 'text', adminOnly: true },
-  { name: 'role', label: t('admin.members.role'), type: 'select', options: ROLES, adminOnly: true },
+  { name: 'role', label: t('admin.members.role'), type: 'select', options: ROLES, adminEdit: true, lockedHelp: t('admin.members.lockedHelp') },
   { name: 'owner_email', label: t('admin.members.ownerEmail'), type: 'email', adminOnly: true, help: t('admin.members.ownerEmailHelp') },
   pub(t),
 ]
@@ -105,26 +105,17 @@ const MyGallery = () => {
   )
 }
 
-// Login sem perfil: o próprio membro cria o seu (só com o nome; o resto ele completa em "Meu perfil").
-function CreateProfile() {
+// Login sem perfil: só administradores criam perfis, então o membro aguarda o vínculo do e-mail.
+function NoProfile() {
   const { t } = useTranslation()
-  const { user, signOut, refresh } = useAuth()
-  const [name, setName] = useState('')
-  const [busy, setBusy] = useState(false)
-  const [err, setErr] = useState('')
-  const submit = async (e) => {
-    e.preventDefault(); setBusy(true); setErr('')
-    try { await createMyProfile(name.trim(), slugify(name)); await refresh() } catch (x) { setErr(x.message); setBusy(false) }
-  }
+  const { user, signOut } = useAuth()
   return (
     <section className="sec" style={{ paddingTop: 160 }}>
-      <form className="frame pil adm-form" onSubmit={submit}>
-        <h3>{t('admin.create.title')}</h3>
-        <p>{t('admin.create.text', { email: user.email })}</p>
-        <div className="fld"><input id="f-new-name" value={name} onChange={(e) => setName(e.target.value)} required placeholder=" " /><label htmlFor="f-new-name">{t('admin.members.name')}</label></div>
-        {err && <p className="err">{err}</p>}
-        <div className="row"><button className="btn fill" type="submit" disabled={busy}>{busy ? t('crud.saving') : t('admin.create.submit')}</button><button type="button" className="btn" onClick={signOut}>{t('common.signOut')}</button></div>
-      </form>
+      <div className="frame pil adm-form">
+        <h3>{t('admin.noProfile.title')}</h3>
+        <p>{t('admin.noProfile.text', { email: user.email })}</p>
+        <div className="row"><button type="button" className="btn" onClick={signOut}>{t('common.signOut')}</button></div>
+      </div>
     </section>
   )
 }
@@ -155,7 +146,7 @@ export default function Admin() {
   if (!configured) return <section className="sec"><div className="frame pil"><p>{t('admin.notConfigured')}</p></div></section>
   if (loading) return <section className="sec"><p className="note">{t('common.loading')}</p></section>
   if (!user) return <Navigate to="/entrar" replace />
-  if (!isAdmin && !member) return <CreateProfile />
+  if (!isAdmin && !member) return <NoProfile />
   const tabs = isAdmin
     ? [['noticias', 'admin.tabs.news'],['acervo', 'admin.tabs.archive'], ['membros', 'admin.tabs.members'], ['casa', 'admin.tabs.texts']]
     : [['perfil', 'admin.tabs.profile'], ['galeria', 'admin.tabs.gallery']]

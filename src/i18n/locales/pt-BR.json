@@ -213,10 +213,9 @@
 
   "admin": {
     "notConfigured": "Conecte o Supabase para usar o painel (veja o README).",
-    "create": {
-      "title": "Crie seu perfil",
-      "text": "Você entrou como {{email}}. Escolha seu nome artístico para começar; depois você completa foto, bio, conquistas e galeria em “Meu perfil”. O perfil começa como rascunho: marque “Publicado” quando quiser que ele apareça no site.",
-      "submit": "Criar meu perfil"
+    "noProfile": {
+      "title": "Perfil ainda não liberado",
+      "text": "Você entrou como {{email}}, mas ainda não há um perfil ligado a este e-mail. Os perfis são criados pela administração da casa: peça para cadastrarem o seu com este e-mail e entre de novo."
     },
     "eyebrowAdmin": "Painel da casa",
     "eyebrowMember": "Meu portfólio",
@@ -276,7 +275,8 @@
       "slug": "Endereço (slug) — gerado do nome se vazio",
       "role": "Posição",
       "ownerEmail": "E-mail do membro (libera o login dele)",
-      "ownerEmailHelp": "Preenchido sozinho quando o membro cria o próprio perfil. O membro entra com este e-mail e edita só o próprio perfil."
+      "ownerEmailHelp": "O membro entra com este e-mail e edita só o próprio perfil (exceto nome e posição). Vazio: ninguém edita este perfil além dos admins.",
+      "lockedHelp": "Só a administração da casa altera este campo."
     },
     "gallery": {
       "title": "Minha galeria",
