@@ -13,8 +13,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* NAV */
 .nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(18px,4vw,48px);transition:transform .5s var(--ease),background .4s,padding .4s}
-.nav.solid{background:rgba(5,5,5,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+/* fundo/blur num pseudo-elemento: backdrop-filter no próprio .nav viraria containing block do menu mobile (position:fixed) */
+.nav::before{content:'';position:absolute;inset:0;z-index:-1;border-bottom:1px solid transparent;transition:background .4s,border-color .4s;pointer-events:none}
+.nav.solid::before{background:rgba(5,5,5,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--line)}
 .nav.hide{transform:translateY(-110%)}
+.menu-open .nav{transform:none}
+html:has(body.menu-open),body.menu-open{overflow:hidden}
 .brand{display:flex;align-items:center;gap:12px;font-family:var(--disp);letter-spacing:.28em;font-size:.82rem;font-weight:600}
 .brand img{width:38px;height:auto;filter:drop-shadow(0 0 10px rgba(212,175,55,.35))}
 .brand small{display:block;font-size:.5rem;letter-spacing:.4em;color:var(--gold);font-weight:400;margin-top:2px}
