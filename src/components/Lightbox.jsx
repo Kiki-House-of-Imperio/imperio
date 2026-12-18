@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import { art } from '../lib/art'
 import { seedFrom } from './ui'
@@ -21,7 +22,8 @@ export default function Lightbox({ items, index, onClose, onIndex }) {
   if (!open) return null
   const a = items[index]
   const step = (d) => onIndex((index + d + items.length) % items.length)
-  return (
+  // portal no body: #app (z-index:1) cria um stacking context que prenderia o lightbox abaixo do .nav
+  return createPortal(
     <div className="lb on" role="dialog" aria-modal="true" onClick={(e) => e.target === e.currentTarget && onClose()}
       onTouchStart={(e) => (tx.current = e.touches[0].clientX)}
       onTouchEnd={(e) => { const d = e.changedTouches[0].clientX - tx.current; if (Math.abs(d) > 50) step(d < 0 ? 1 : -1) }}>
@@ -35,6 +37,7 @@ export default function Lightbox({ items, index, onClose, onIndex }) {
         <h4 style={{ marginTop: 12 }}>{a.title}</h4>
         {a.caption && <p>{a.caption}</p>}
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }
