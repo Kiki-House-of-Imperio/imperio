@@ -255,7 +255,10 @@
       "portfolioOf": "Portfólio de {{name}}",
       "memberFallback": "membro",
       "owner": "Pertence a",
-      "houseArchive": "Acervo da casa"
+      "ownerHelp": "Escolha antes de enviar a foto: o arquivo é guardado na pasta do dono.",
+      "houseArchive": "Acervo da casa",
+      "filter": "Mostrar",
+      "filterAll": "Tudo (acervo e galerias)"
     },
     "members": {
       "title": "Membros",
@@ -273,6 +276,7 @@
       "achievements": "Conquistas",
       "achievementsHelp": "Uma por linha, assim: 2026 | Troféu de Runway",
       "slug": "Endereço (slug) — gerado do nome se vazio",
+      "viewGallery": "Ver galeria deste membro →",
       "role": "Posição",
       "ownerEmail": "E-mail do membro (libera o login dele)",
       "ownerEmailHelp": "O membro entra com este e-mail e edita só o próprio perfil (exceto nome e posição). Vazio: ninguém edita este perfil além dos admins.",

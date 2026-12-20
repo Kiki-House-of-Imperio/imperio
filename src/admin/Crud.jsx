@@ -99,12 +99,15 @@ function Field({ f, value, onChange, folder, ui, setField }) {
 }
 
 // mapRows: completa as linhas lidas (ex.: dados de outra tabela). sortRows: comparador para reordenar a lista.
-// onSave: grava no lugar de saveRow.
-export default function Crud({ table, title, fields, listTitle, listSub, thumb, order = 'created_at', asc = false, eq, isNull, defaults = {}, canCreate = true, canDelete = true, folder = 'house', newLabel, isAdmin = true, beforeSave, mapRows, sortRows, onSave }) {
+// onSave: grava no lugar de saveRow. filterRows: filtra a lista exibida. toolbar: conteúdo abaixo do título
+// (ex.: filtros). formExtra(draft): conteúdo extra no fim do formulário.
+// folder: pasta do storage para os envios; pode ser função dos campos do formulário (ui) => pasta.
+export default function Crud({ table, title, fields, listTitle, listSub, thumb, order = 'created_at', asc = false, eq, isNull, defaults = {}, canCreate = true, canDelete = true, folder = 'house', newLabel, isAdmin = true, beforeSave, mapRows, sortRows, filterRows, toolbar, formExtra, onSave }) {
   const { t } = useTranslation()
   newLabel = newLabel || t('crud.new')
   const { rows: raw, loading, error, reload } = useRows(table, { order, asc, eq, isNull })
   let rows = raw && mapRows ? raw.map(mapRows) : raw
+  if (rows && filterRows) rows = rows.filter(filterRows)
   if (rows && sortRows) rows = [...rows].sort(sortRows)
   const [draft, setDraft] = useState(null) // { id?, ui:{} }
   const [busy, setBusy] = useState(false)
@@ -144,6 +147,7 @@ export default function Crud({ table, title, fields, listTitle, listSub, thumb, 
         <h2>{title}</h2>
         {canCreate && <button className="btn fill sm" onClick={() => open(null)}>+ {newLabel}</button>}
       </div>
+      {toolbar}
       {error && <p className="err">{t('crud.loadError', { message: error.message })}</p>}
       {loading && <p className="note">{t('common.loading')}</p>}
       {!loading && rows.length === 0 && <div className="empty" style={{ padding: '40px 0' }}>{t('crud.empty')}</div>}
@@ -167,7 +171,8 @@ export default function Crud({ table, title, fields, listTitle, listSub, thumb, 
         <div className="adm-modal" onMouseDown={(e) => e.target === e.currentTarget && setDraft(null)}>
           <form className="adm-sheet adm-form" onSubmit={save}>
             <div className="adm-head"><h2>{draft.id ? t('crud.edit') : newLabel}</h2><button type="button" className="linkbtn" onClick={() => setDraft(null)}>{t('common.closeX')}</button></div>
-            {visible.map((f) => <Field key={f.name} f={locked(f) ? { ...f, disabled: true, required: false, help: f.lockedHelp || f.help } : f} folder={folder} value={draft.ui[f.name]} ui={draft.ui} setField={setField} onChange={(v) => setField(f.name, v)} />)}
+            {visible.map((f) => <Field key={f.name} f={locked(f) ? { ...f, disabled: true, required: false, help: f.lockedHelp || f.help } : f} folder={typeof folder === 'function' ? folder(draft.ui) : folder} value={draft.ui[f.name]} ui={draft.ui} setField={setField} onChange={(v) => setField(f.name, v)} />)}
+            {formExtra?.(draft)}
             {msg && <p className="err">{msg}</p>}
             <div className="row"><button className="btn fill" type="submit" disabled={busy}>{busy ? t('crud.saving') : t('common.save')}</button><button type="button" className="btn" onClick={() => setDraft(null)}>{t('common.cancel')}</button></div>
           </form>
