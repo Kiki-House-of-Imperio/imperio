@@ -123,8 +123,10 @@ docker compose --env-file .env.local --profile prod up --build     # http://loca
 ### Painel
 Entre em **seu-site/entrar** (ou “Área da casa” no rodapé).
 - **Notícias, Acervo**: criar, editar, excluir, enviar fotos e deixar como rascunho (desmarque “Publicado”).
+- **Acervo** também guarda as galerias dos membros: use o filtro **Mostrar** para ver só o acervo da casa ou o portfólio de um membro (em **Membros**, “Ver galeria deste membro” abre o Acervo já filtrado). Escolha **Pertence a** antes de enviar a foto: o arquivo vai para a pasta do dono no storage (`members/<id>/` ou `house/`).
 - **Membros**: crie o perfil de cada um e defina **nome artístico** e **cargo** (o membro completa o resto do perfil). A lista do site segue a hierarquia — Overall Mother, Overall Father, Mother, Father, Overseer, Princess e Godmother (mesmo nível), Prince e Godfather (mesmo nível), Membro — e, no mesmo nível, ordem alfabética.
 - **Textos**: Instagram, frase da página inicial, manifesto e o texto de “A Casa”.
+- Admin que também tem perfil de membro vê, além dessas, as abas **Meu perfil** e **Minha galeria**.
 
 ### Dar acesso a um membro
 1. No Supabase, **Authentication → Users → Invite user** (ou Add user, com **Auto Confirm User**) com o e-mail do membro.

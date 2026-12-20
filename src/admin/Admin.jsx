@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Navigate, NavLink, Route, Routes } from 'react-router-dom'
+import { Link, Navigate, NavLink, Route, Routes, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '../lib/auth'
 import { saveRow, saveSettings, setMemberOwner, useRows, useSettings } from '../lib/data'
@@ -32,21 +32,43 @@ const NewsAdmin = () => {
   )
 }
 
+// Filtro por dono na URL (?dono=casa ou ?dono=<id do membro>), para a aba Membros poder abrir a galeria de alguém.
+const HOUSE = 'casa'
 function MediaAdmin() {
   const { t } = useTranslation()
   const { rows: members } = useRows('members', { order: 'name', asc: true })
+  const [params, setParams] = useSearchParams()
+  const owner = params.get('dono') || ''
+  const setOwner = (v) => setParams(v ? { dono: v } : {}, { replace: true })
   const portfolioOf = (name) => t('admin.media.portfolioOf', { name })
+  const filterRows = !owner ? undefined : owner === HOUSE ? (r) => !r.member_id : (r) => r.member_id === owner
+  // foto nova já nasce no portfólio filtrado
+  const defaults = owner && owner !== HOUSE
+    ? { member_id: owner, category: 'Portfólio', year, published: true }
+    : { category: 'Balls', year, published: true }
+  const toolbar = (
+    <div className="fld adm-filter">
+      <select id="f-owner-filter" value={owner} onChange={(e) => setOwner(e.target.value)}>
+        <option value="">{t('admin.media.filterAll')}</option>
+        <option value={HOUSE}>{t('admin.media.houseArchive')}</option>
+        {(members || []).map((m) => <option key={m.id} value={m.id}>{portfolioOf(m.name)}</option>)}
+      </select>
+      <label htmlFor="f-owner-filter">{t('admin.media.filter')}</label>
+    </div>
+  )
   return (
     <Crud table="media" title={t('admin.media.title')} newLabel={t('admin.media.new')}
       listTitle={(r) => r.title} listSub={(r) => `${r.member_id ? portfolioOf(members?.find((m) => m.id === r.member_id)?.name || t('admin.media.memberFallback')) : r.category}${r.year ? ' · ' + r.year : ''}`} thumb={(r) => r.url}
-      defaults={{ category: 'Balls', year, published: true }}
+      filterRows={filterRows} toolbar={toolbar} defaults={defaults}
+      // a pasta do envio segue o dono escolhido; por isso "Pertence a" vem antes da foto
+      folder={(ui) => (ui.member_id ? `members/${ui.member_id}` : 'house')}
       fields={[
+        { name: 'member_id', label: t('admin.media.owner'), type: 'select', help: t('admin.media.ownerHelp'), options: [['', t('admin.media.houseArchive')], ...(members || []).map((m) => [m.id, portfolioOf(m.name)])] },
         { name: 'url', label: t('admin.fields.photo'), type: 'image' },
         { name: 'title', label: t('admin.fields.title'), type: 'text', required: true },
         { name: 'category', label: t('admin.fields.category'), type: 'select', options: [...CATS, 'Portfólio'] },
         { name: 'year', label: t('admin.fields.year'), type: 'number' },
         { name: 'caption', label: t('admin.fields.caption'), type: 'textarea' },
-        { name: 'member_id', label: t('admin.media.owner'), type: 'select', options: [['', t('admin.media.houseArchive')], ...(members || []).map((m) => [m.id, portfolioOf(m.name)])] },
         pub(t),
       ]} />
   )
@@ -84,7 +106,8 @@ const MembersAdmin = ({ own }) => {
       listTitle={(r) => r.name} listSub={(r) => `${r.role}${r.owner_email ? ' · ' + r.owner_email : ''}`} thumb={(r) => r.photo_url}
       defaults={{ role: MEMBER, published: true }} fields={memberFields(t)}
       mapRows={isAdmin ? (r) => ({ ...r, owner_email: emailOf[r.id] || '' }) : undefined} onSave={save}
-      beforeSave={(o) => (isAdmin && !o.slug ? { ...o, slug: slugify(o.name) } : o)} />
+      beforeSave={(o) => (isAdmin && !o.slug ? { ...o, slug: slugify(o.name) } : o)}
+      formExtra={!own && isAdmin ? (d) => d.id && <Link className="linkbtn" to={`/admin/acervo?dono=${d.id}`}>{t('admin.members.viewGallery')}</Link> : undefined} />
   )
 }
 
@@ -147,9 +170,12 @@ export default function Admin() {
   if (loading) return <section className="sec"><p className="note">{t('common.loading')}</p></section>
   if (!user) return <Navigate to="/entrar" replace />
   if (!isAdmin && !member) return <NoProfile />
-  const tabs = isAdmin
-    ? [['noticias', 'admin.tabs.news'],['acervo', 'admin.tabs.archive'], ['membros', 'admin.tabs.members'], ['casa', 'admin.tabs.texts']]
-    : [['perfil', 'admin.tabs.profile'], ['galeria', 'admin.tabs.gallery']]
+  // abas somadas: um admin que também é membro vê as da casa e as do próprio portfólio.
+  // "membros" e "perfil" usam o mesmo componente: as keys forçam remontar (e recarregar a lista) na troca.
+  const tabs = [
+    ...(isAdmin ? [['noticias', 'admin.tabs.news'], ['acervo', 'admin.tabs.archive'], ['membros', 'admin.tabs.members'], ['casa', 'admin.tabs.texts']] : []),
+    ...(member ? [['perfil', 'admin.tabs.profile'], ['galeria', 'admin.tabs.gallery']] : []),
+  ]
   return (
     <section className="adm">
       <div className="adm-top">
@@ -160,13 +186,14 @@ export default function Admin() {
       <div className="adm-body">
         <Routes>
           <Route index element={<Navigate to={tabs[0][0]} replace />} />
-          {isAdmin ? <>
+          {isAdmin && <>
             <Route path="noticias" element={<NewsAdmin />} />
             <Route path="acervo" element={<MediaAdmin />} />
-            <Route path="membros" element={<MembersAdmin />} />
+            <Route path="membros" element={<MembersAdmin key="all" />} />
             <Route path="casa" element={<SettingsAdmin />} />
-          </> : <>
-            <Route path="perfil" element={<MembersAdmin own />} />
+          </>}
+          {member && <>
+            <Route path="perfil" element={<MembersAdmin key="own" own />} />
             <Route path="galeria" element={<MyGallery />} />
           </>}
           <Route path="*" element={<Navigate to="/admin" replace />} />

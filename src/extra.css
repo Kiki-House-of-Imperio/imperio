@@ -31,6 +31,7 @@
 .adm-tabs a.on{color:var(--gold-2);border-color:var(--gold)}
 .adm-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px}
 .adm-head h2{font-size:1.4rem;margin:0}
+.adm-filter{max-width:420px;margin-bottom:22px}
 .adm-list{display:grid;gap:10px}
 .adm-row{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);background:rgba(255,255,255,.015)}
 .adm-row .th{width:54px;height:54px;flex:none;background:#14100a center/cover;border:1px solid var(--line)}
